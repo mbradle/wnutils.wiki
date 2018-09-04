@@ -8,7 +8,7 @@ and
 
 [[/Figures/Tutorials/xml/x_vs_prop_color.png|alt=x_vs_prop_color]]
 
-Create these plots with [x_vs_prop.py](/Python/Tutorials/xml/x_vs_prop.py) by typing
+Create these plots with [x_vs_prop.py](http://github.com/mbradle/wnutils.wiki/Python/Tutorials/xml/x_vs_prop.py) by typing
 
 **python x_vs_prop.py bw**
 
