@@ -2,4 +2,4 @@ This gallery shows example plots made from [webnucleo](http://sourceforge.net/u/
 
 * [Plot mass fractions versus a property from a webnucleo XML file](Plotting-mass-fractions-versus-a-property-from-XML)
 
-* [Plot a property versus another property from a webnucleo XML file](Plotting-aproperty-versus-another-property-from-XML)
+* [Plot a property versus another property from a webnucleo XML file](Plotting-a-property-versus-another-property-from-XML)
