@@ -1,5 +1,7 @@
 This gallery shows example plots made from [webnucleo](http://sourceforge.net/u/mbradle/blog) XML or HDF5 files with _wnutils_ routines.  Data for the examples may be downloaded as described in our [tutorial](https://wnutils.readthedocs.io/en/latest/data_tutorial.html).
 
+* [Plot a property versus another property from a webnucleo XML file](Plotting-aproperty-versus-another-property-from-XML)
+
 * [Plot mass fractions versus a property from a webnucleo XML file](Plotting-mass-fractions-versus-a-property-from-XML)
 
-* [Plot a property versus another property from a webnucleo XML file](Plotting-aproperty-versus-another-property-from-XML)
+* [Plot a property versus another property from multiple  webnucleo XML files](Plotting-a-property-versus-another-from-XML-in-multiple-files)
