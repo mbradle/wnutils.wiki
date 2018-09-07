@@ -6,5 +6,5 @@ This gallery shows example plots made from [webnucleo](http://sourceforge.net/u/
 
 * [Plot a property versus another property from multiple webnucleo XML files](Plotting-a-property-versus-another-from-XML-in-multiple-files)
 
-* [Plot mass fractions versus a property from multiple webnucleo XML files](Plotting-mass-fractions-versus-a-property-from-multiple-XML-files)
+* [Plot mass fractions versus a property from multiple webnucleo XML files](Plotting-a-property-versus-another-property-from-multiple-XML-files)
 
