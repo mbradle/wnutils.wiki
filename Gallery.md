@@ -10,3 +10,5 @@ This gallery shows example plots made from [webnucleo](http://sourceforge.net/u/
 
 * [Plot mass fractions versus a property from a webnucleo HDF5 file](Plotting-mass-fractions-versus-a-property-from-HDF5)
 
+* [Plot a property versus another property from a webnucleo HDF5 file](Plotting-a-property-versus-another-property-from-HDF5)
+
