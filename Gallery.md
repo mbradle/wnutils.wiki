@@ -12,3 +12,6 @@ This gallery shows example plots made from [webnucleo](http://sourceforge.net/u/
 
 * [Plot a property versus another property from a webnucleo HDF5 file](Plotting-a-property-versus-another-property-from-HDF5)
 
+* [Plot a property in a group of zones from a webnucleo HDF5 file](Plotting-a-property-in-a-group-of-zones-HDF5)
+
+
