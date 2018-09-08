@@ -15,3 +15,7 @@ This gallery shows example plots made from [webnucleo](http://sourceforge.net/u/
 * [Plot a property in a group of zones from a webnucleo HDF5 file](Plotting-a-property-in-a-group-of-zones-HDF5)
 
 * [Plot mass fractions for a given group from a webnucleo HDF5 file](Plotting-mass-fractions-for-a-given-group-from-HDF5)
+
+* [Plot mass fractions for a group versus a property from a webnucleo HDF5 file](Plotting-group-mass-fractions-vs-a-property)
+
+
