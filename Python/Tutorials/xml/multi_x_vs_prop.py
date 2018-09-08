@@ -22,6 +22,7 @@ for xml in xmls:
 
 my_multi_xml.plot_mass_fraction_vs_property('time','fe58', 
     plotParams = p_params,
-    legend={'title':'tau'})
+    legend={'title':'tau'},
+    savefig='multi_x_vs_prop.png')
 
 
