@@ -10,8 +10,8 @@ my_multi_xml = mx.Multi_Xml(['my_output1.xml', 'my_output2.xml'])
 
 xmls = my_multi_xml.get_xml()
 
-# Set plot parameters. Here created legend labeling the calculations for 
-# different expoential expansions by first finding the timescale tau and 
+# Set plot parameters. Here create legend labeling the calculations for 
+# different exponential expansions by first finding the timescale tau and 
 # choosing step 150 to compute tau for both calculations.
 
 p_params = []
@@ -24,5 +24,5 @@ for xml in xmls:
 # Plot
 
 my_multi_xml.plot_property_vs_property('time','t9', plotParams = p_params,
-    legend={'title':'tau'})
+    legend={'title':'tau'}, savefig='multi_prop_vs_prop.png')
 
