@@ -1,5 +1,3 @@
-import matplotlib
-matplotlib.use('Agg')
 import sys
 import matplotlib.pyplot as plt
 import numpy as np
@@ -19,7 +17,7 @@ def plot_vs_t9(r, rhoe):
     plt.xlabel('${\\rm T_9}$')
     plt.xlim([t9s[0], t9s[len(t9s)-1]])
     subtitle_str = '${\\rm \\rho Y_e (g/cc) =}$' + "{:.2e}".format(rhoe)
-    return (subtitle_str, 'plot_weak_rate_vs_t9.png')
+    return (subtitle_str, 'plot_two_d_weak_rate_vs_t9.png')
 
 def plot_vs_rhoe(r, t9):
 
@@ -35,7 +33,7 @@ def plot_vs_rhoe(r, t9):
     plt.xlabel('${\\rm \\rho Y_e\ (g/cc)}$')
     plt.xlim([rhoes[0], rhoes[len(rhoes)-1]])
     subtitle_str = '${\\rm T_9} =$' + str(t9)
-    return (subtitle_str, 'plot_weak_rate_vs_rhoe.png')
+    return (subtitle_str, 'plot_two_d_weak_rate_vs_rhoe.png')
 
 if len(sys.argv) != 4:
     print('Usage', sys.argv[0], 'xml_file reaction rhoe')
