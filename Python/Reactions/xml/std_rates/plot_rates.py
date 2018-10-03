@@ -49,10 +49,10 @@ plt.xscale('log')
 plt.yscale('log')
 
 plt.xlim([0.01, 10])
-plt.ylim([1.e-4, 1.e8])
+plt.ylim([1., 1.e7])
 
 plt.xlabel('${\\rm T_9}$')
-plt.ylabel('${\\rm N_A \\langle \\sigma v \\rangle\ (cm^3\ s^{-1}\ g^{-1})}$')
+plt.ylabel('${\\rm N_A \\langle \\sigma v \\rangle\ (cm^3\ s^{-1}\ mol^{-1})}$')
 
 plt.legend()
 
