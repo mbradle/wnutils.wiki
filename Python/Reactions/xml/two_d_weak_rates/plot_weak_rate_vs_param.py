@@ -19,7 +19,7 @@ def plot_vs_t9(r, rhoe):
     plt.xlabel('${\\rm T_9}$')
     plt.xlim([t9s[0], t9s[len(t9s)-1]])
     subtitle_str = '${\\rm \\rho Y_e (g/cc) =}$' + "{:.2e}".format(rhoe)
-    return subtitle_str
+    return (subtitle_str, 'plot_weak_rate_vs_t9.png')
 
 def plot_vs_rhoe(r, t9):
 
@@ -35,7 +35,7 @@ def plot_vs_rhoe(r, t9):
     plt.xlabel('${\\rm \\rho Y_e\ (g/cc)}$')
     plt.xlim([rhoes[0], rhoes[len(rhoes)-1]])
     subtitle_str = '${\\rm T_9} =$' + str(t9)
-    return subtitle_str
+    return (subtitle_str, 'plot_weak_rate_vs_rhoe.png')
 
 if len(sys.argv) != 4:
     print('Usage', sys.argv[0], 'xml_file reaction rhoe')
@@ -58,9 +58,9 @@ k = sys.argv[3].split("=")[0]
 v = sys.argv[3].split("=")[1]
 
 if k == 'rhoe':
-    subtitle_str = plot_vs_t9(r, float(v))
+    subtitle_str, file_str = plot_vs_t9(r, float(v))
 elif k == 't9':
-    subtitle_str = plot_vs_rhoe(r, float(v))
+    subtitle_str, file_str = plot_vs_rhoe(r, float(v))
 else:
     print('Invalid keyword argument')
     exit()
@@ -69,4 +69,4 @@ plt.ylabel('${\\rm Rate\ (s^{-1})}$')
 
 plt.title(r.get_latex_string() + '\n' + subtitle_str)
 
-plt.savefig('my_plot.png')
+plt.savefig(file_str)

@@ -1,5 +1,3 @@
-import matplotlib
-matplotlib.use('Agg')
 import sys
 from mpl_toolkits.mplot3d import axes3d
 import matplotlib.pyplot as plt
@@ -38,4 +36,4 @@ ax.set_zlabel('${\\rm Rate\ (s^{-1})}$')
 
 plt.title(r.get_latex_string())
 
-plt.savefig('my_plot.png')
+plt.savefig('plot_surface_weak_rate.png')
