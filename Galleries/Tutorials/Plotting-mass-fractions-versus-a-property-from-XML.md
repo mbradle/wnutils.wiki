@@ -1,4 +1,4 @@
-[[http://github.com/mbradle/wnutils/wiki/Figures/Tutorials/xml/x_vs_prop_bw.png|alt=x_vs_prop_bw]]
+[[/Figures/Tutorials/xml/x_vs_prop_bw.png|alt=x_vs_prop_bw]]
 
 and
 
