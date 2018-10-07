@@ -39,14 +39,22 @@ parser.add_argument('xml_file', metavar='xml_file', type=str, nargs=1,
 parser.add_argument('reac_xpath', metavar='reac_xpath', type=str, nargs=1,
                     help='xpath for reaction')
 
-parser.add_argument('--t9', metavar='t9', type=float, nargs='*',
+group = parser.add_mutually_exclusive_group()
+
+group.add_argument('--t9', metavar='t9', type=float, nargs='*',
                     default = None, help='a set of temperatures')
 
-parser.add_argument('--rhoe', metavar='rhoe', type=float, nargs='*',
+group.add_argument('--rhoe', metavar='rhoe', type=float, nargs='*',
                     default = None, help='a set of rhoe values')
 
-parser.add_argument('--ylim', metavar='ylim', type=float, nargs=2,
-                    default = [1.e-4,1], help='limits on the y range')
+parser.add_argument('--ylim_lo', metavar='ylim_lo', type=float,
+                    default = 1.e-4, help='lower limit on the y range')
+
+parser.add_argument('--ylim_hi', metavar='ylim_hi', type=float,
+                    default = 1., help='upper limit on the y range')
+
+parser.add_argument('--output_png', metavar='output_png', type=str,
+                    default = "my_plot.png", help='output file name')
 
 args = parser.parse_args()
 
@@ -80,10 +88,10 @@ plt.ylabel('${\\rm Rate\ (s^{-1})}$')
 
 plt.yscale('log')
 
-plt.ylim(args.ylim)
+plt.ylim([args.ylim_lo, args.ylim_hi])
 
 plt.legend(title = legend_title)
 
 plt.title(reac.get_latex_string())
 
-plt.savefig(file_str)
+plt.savefig(args.output_png)
