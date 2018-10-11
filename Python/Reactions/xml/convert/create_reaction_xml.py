@@ -108,7 +108,7 @@ parser = argparse.ArgumentParser(
          )
 
 parser.add_argument('in_text', metavar='in_text', help='input text file')
-parser.add_argument('out_xml', metavar='in_text', help='output xml file')
+parser.add_argument('out_xml', metavar='out_xml', help='output xml file')
 
 args = parser.parse_args()
 
