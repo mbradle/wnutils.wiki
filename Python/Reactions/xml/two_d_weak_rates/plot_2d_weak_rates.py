@@ -15,21 +15,18 @@ def plot_vs_t9(r, rhoe, label_str):
 
     plt.plot(t9s,y, label=label_str)
     plt.xlabel('${\\rm T_9}$')
-    plt.xlim([t9s[0], t9s[len(t9s)-1]])
 
 def plot_vs_rhoe(r, t9, label_str):
 
-    rhoes = np.power(10., np.linspace(2,10))
+    rhoes = np.power(10., np.linspace(0,10))
 
     y = []
 
     for rhoe in rhoes:
         y.append(td.compute_2d_weak_rate(r, t9, rhoe))
 
-    plt.plot(rhoes,y, label=label_str)
-    plt.xscale('log')
+    plt.plot(rhoes, y, label=label_str)
     plt.xlabel('${\\rm \\rho Y_e\ (g/cc)}$')
-    plt.xlim([rhoes[0], rhoes[len(rhoes)-1]])
 
 parser = argparse.ArgumentParser(description='Plot weak rate vs. params')
 
@@ -47,14 +44,29 @@ group.add_argument('--t9', metavar='t9', type=float, nargs='*',
 group.add_argument('--rhoe', metavar='rhoe', type=float, nargs='*',
                     default = None, help='a set of rhoe values')
 
+parser.add_argument('--xlim_lo', metavar='xlim_lo', type=float,
+                    default = 0, help='lower limit on the x range')
+
+parser.add_argument('--xlim_hi', metavar='xlim_hi', type=float,
+                    default = 10., help='upper limit on the x range')
+
 parser.add_argument('--ylim_lo', metavar='ylim_lo', type=float,
                     default = 1.e-4, help='lower limit on the y range')
 
 parser.add_argument('--ylim_hi', metavar='ylim_hi', type=float,
                     default = 1., help='upper limit on the y range')
 
-parser.add_argument('--output_png', metavar='output_png', type=str,
-                    default = "my_plot.png", help='output file name')
+parser.add_argument('--xscale', metavar='xscale', type=str,
+                    default = 'linear', help='scaling for y axis')
+
+parser.add_argument('--yscale', metavar='yscale', type=str,
+                    default = 'linear', help='scaling for y axis')
+
+parser.add_argument('--legend_loc', metavar='legend_loc', type=str,
+                    default='upper left', help='legend location')
+
+parser.add_argument('--output_png', metavar='output_png', nargs='*', type=str,
+                    help='output file name')
 
 args = parser.parse_args()
 
@@ -69,29 +81,35 @@ if len(reactions) != 1:
 for r in reactions:
     reac = reactions[r]
 
+if args.t9 is None and args.rhoe is None:
+    print("Must define either t9 or rhoe")
+    exit()
+
 if args.rhoe:
-    file_str = 'multi_plot_two_d_weak_rate_vs_t9.png'
     legend_title = '${\\rm \\rho Y_e (g/cc)}$'
     for x in args.rhoe:
         x_str = "{:.2e}".format(x)
         plot_vs_t9(reac, float(x), x_str)
 elif args.t9:
-    file_str = 'multi_plot_two_d_weak_rate_vs_rhoe.png'
     legend_title = '${\\rm T_9}$'
     for x in args.t9:
         plot_vs_rhoe(reac, float(x), str(x))
-else:
-    print('Invalid keyword argument')
-    exit()
 
 plt.ylabel('${\\rm Rate\ (s^{-1})}$')
 
-plt.yscale('log')
+plt.xlim([args.xlim_lo, args.xlim_hi])
+
+plt.xscale(args.xscale)
 
 plt.ylim([args.ylim_lo, args.ylim_hi])
 
-plt.legend(title = legend_title)
+plt.yscale(args.yscale)
+
+plt.legend(title = legend_title, loc=args.legend_loc)
 
 plt.title(reac.get_latex_string())
 
-plt.savefig(args.output_png)
+if args.output_png is not None:
+    plt.savefig(args.output_png[0])
+else:
+    plt.show()

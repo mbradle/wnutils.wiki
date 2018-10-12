@@ -34,5 +34,5 @@ def compute_2d_weak_rate(r, t9, rhoe):
     lrhoe = np.log10(rhoe)
     t9a, log10_rhoe, log10_rate = set_arrays(r)
     f = interpolate.interp2d(log10_rhoe, t9a, log10_rate)
-    return np.power(10.,f(t9, lrhoe)[0])
+    return np.power(10.,f(lrhoe, t9)[0])
 
