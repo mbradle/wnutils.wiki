@@ -68,7 +68,7 @@ reactions = []
 for xp in args.reac_xpath:
     reac = my_xml.get_reaction_data(xp)
     if len(reac) != 1:
-        print(xp, ' does not give single reaction.')
+        print(xp, 'does not give single reaction.')
         exit()
     for r in reac:
         reactions.append(reac[r])
