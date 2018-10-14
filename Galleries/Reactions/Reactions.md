@@ -8,6 +8,6 @@ This gallery shows example plots of reaction rates made from [webnucleo](http://
 
 * [Plot two-d weak reaction rates versus rhoe](Plotting-two-d-weak-rates-versus-rhoe)
 
-* [Compare two-d weak reaction rates versus rhoe](Comparing-two-d-weak-rates-versus-rhoe)
+* [Compare two-d weak reaction rates at rhoe](Comparing-two-d-weak-rates-at-rhoe)
 
-* [Compare two-d weak reaction rates versus T9](Comparing-two-d-weak-rates-versus-T9)
+* [Compare two-d weak reaction rates at T9](Comparing-two-d-weak-rates-at-T9)
