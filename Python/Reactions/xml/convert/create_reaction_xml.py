@@ -1,3 +1,20 @@
+# Copyright 2018 Clemson University
+#
+# Author: Bradley S. Meyer
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+
+# To obtain a copy of the GNU General Public License,
+# see <https://www.gnu.org/licenses/>.
+
 import argparse
 from lxml import etree
 
@@ -84,79 +101,89 @@ def non_smoker_fit(file, data):
 def user_rate(file, data):
     props = etree.SubElement(data, "properties")
     n_props = int(file.readline())
-    file.readline()   # To skip tag number
+    n_tags = int(file.readline())
     for n in range(n_props):
         line = file.readline()
         words = line.split()
         prop = etree.SubElement(props, "property")
         prop.set("name", words[0])
-        if len(words) == 2:
-            prop.text = words[1]
-        elif len(words) == 3:
+        s_prop = ""
+        if n_tags == 0:
+            for n in range(1, len(words)):
+                s_prop += " " + words[n]
+        elif n_tags == 1:
             prop.set("tag1", words[1])
-            prop.text = words[2]
-        elif len(words) == 4:
+            for n in range(2, len(words)):
+                s_prop += " " + words[n]
+        elif n_tags == 2:
             prop.set("tag1", words[1])
             prop.set("tag2", words[2])
-            prop.text = words[3]
+            for n in range(3, len(words)):
+                s_prop += " " + words[n]
         else:
             print('Invalid number of property tags')
             exit()
+        prop.text = s_prop.lstrip(' ')
+    file.readline()
+
+def main():
             
-parser = argparse.ArgumentParser(
-            description='Convert a reaction text file to XML'
-         )
+    parser = argparse.ArgumentParser(
+                description='Convert a reaction text file to XML'
+             )
 
-parser.add_argument('in_text', metavar='in_text', help='input text file')
-parser.add_argument('out_xml', metavar='out_xml', help='output xml file')
+    parser.add_argument('in_text', metavar='in_text', help='input text file')
+    parser.add_argument('out_xml', metavar='out_xml', help='output xml file')
 
-args = parser.parse_args()
+    args = parser.parse_args()
 
-root = etree.Element("reaction_data")
+    root = etree.Element("reaction_data")
 
-file = open(args.in_text)
+    file = open(args.in_text)
 
-while True:
-    reaction_type = file.readline().rstrip()
+    while True:
+        reaction_type = file.readline().rstrip()
 
-    if len(reaction_type) == 0:
-        break
+        if len(reaction_type) == 0:
+            break
 
-    reaction = etree.SubElement(root, "reaction")
+        reaction = etree.SubElement(root, "reaction")
 
-    if reaction_type == 'user_supplied_fit':
-        key = file.readline().rstrip()
+        if reaction_type == 'user_supplied_fit':
+            key = file.readline().rstrip()
 
-    source = etree.SubElement(reaction, "source")
-    source.text = file.readline().rstrip()
+        source = etree.SubElement(reaction, "source")
+        source.text = file.readline().rstrip()
 
-    n_reactants = int(file.readline())
+        n_reactants = int(file.readline())
 
-    for n in range(n_reactants):
-        reactant = etree.SubElement(reaction, "reactant")
-        reactant.text = file.readline().rstrip()
+        for n in range(n_reactants):
+            reactant = etree.SubElement(reaction, "reactant")
+            reactant.text = file.readline().rstrip()
 
-    n_products = int(file.readline())
+        n_products = int(file.readline())
 
-    for n in range(n_products):
-        product = etree.SubElement(reaction, "product")
-        product.text = file.readline().rstrip()
+        for n in range(n_products):
+            product = etree.SubElement(reaction, "product")
+            product.text = file.readline().rstrip()
 
+        if reaction_type == 'single_rate':
+            data = etree.SubElement(reaction, "single_rate")
+            single_rate_entry(file, data)
+        elif reaction_type == 'rate_table':
+            data = etree.SubElement(reaction, "rate_table")
+            table_entry(file, data)
+        elif reaction_type == 'non_smoker_fit':
+            data = etree.SubElement(reaction, "non_smoker_fit")
+            non_smoker_fit(file, data)
+        elif reaction_type == 'user_supplied_fit':
+            data = etree.SubElement(reaction, "user_rate")
+            data.set('key', key)
+            user_rate(file, data)
 
-    if reaction_type == 'single_rate':
-        data = etree.SubElement(reaction, "single_rate")
-        single_rate_entry(file, data)
-    elif reaction_type == 'rate_table':
-        data = etree.SubElement(reaction, "rate_table")
-        table_entry(file, data)
-    elif reaction_type == 'non_smoker_fit':
-        data = etree.SubElement(reaction, "non_smoker_fit")
-        non_smoker_fit(file, data)
-    elif reaction_type == 'user_supplied_fit':
-        data = etree.SubElement(reaction, "user_rate")
-        data.set('key', key)
-        user_rate(file, data)
+    et = etree.ElementTree(root)
+    with open(args.out_xml, 'wb') as out_file:
+        et.write(out_file, pretty_print=True)
 
-et = etree.ElementTree(root)
-with open(args.out_xml, 'wb') as out_file:
-  et.write(out_file, pretty_print=True)
+if __name__ == "__main__":
+    main()
