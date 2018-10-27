@@ -101,24 +101,30 @@ def non_smoker_fit(file, data):
 def user_rate(file, data):
     props = etree.SubElement(data, "properties")
     n_props = int(file.readline())
-    file.readline()   # To skip tag number
+    n_tags = int(file.readline())
     for n in range(n_props):
         line = file.readline()
         words = line.split()
         prop = etree.SubElement(props, "property")
         prop.set("name", words[0])
-        if len(words) == 2:
-            prop.text = words[1]
-        elif len(words) == 3:
+        s_prop = ""
+        if n_tags == 0:
+            for n in range(1, len(words)):
+                s_prop += " " + words[n]
+        elif n_tags == 1:
             prop.set("tag1", words[1])
-            prop.text = words[2]
-        elif len(words) == 4:
+            for n in range(2, len(words)):
+                s_prop += " " + words[n]
+        elif n_tags == 2:
             prop.set("tag1", words[1])
             prop.set("tag2", words[2])
-            prop.text = words[3]
+            for n in range(3, len(words)):
+                s_prop += " " + words[n]
         else:
             print('Invalid number of property tags')
             exit()
+        prop.text = s_prop.lstrip(' ')
+    file.readline()
 
 def main():
             
