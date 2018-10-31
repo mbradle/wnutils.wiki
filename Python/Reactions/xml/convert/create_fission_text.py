@@ -23,13 +23,13 @@ def single_rate_fission(in_file, data):
 
 def table_entry_fission(in_file, data):
     data['rate_data'] = []
-    n_entries = int(file.readline())
+    n_entries = int(in_file.readline())
     for n in range(n_entries):
         line = in_file.readline().strip()
         words = line.split()
         if len(words) == 2:
             words.append('1')
-        data['rate-data'].append((words[0], words[1], words[2]))
+        data['rate_data'].append((words[0], words[1], words[2]))
 
 def write_data(out_file, data):
     out_file.write(data['type'] + '\n')
@@ -90,13 +90,20 @@ def main():
 
     # Read in reaction data
 
+    in_file = open(args.in_text, "r")
+
     out_file = open(args.out_text, "w")
 
-    with open(args.in_text) as in_file:
-        data = {}
-        data['type'] = in_file.readline().rstrip()
+    while True:
+        reaction_type = in_file.readline().strip()
 
-        data['source'] = in_file.readline().rstrip()
+        if not reaction_type:
+            break
+
+        data = {}
+        data['type'] = reaction_type
+
+        data['source'] = in_file.readline().strip()
 
         data['n_reactants'] = int(in_file.readline().strip())
 
@@ -120,7 +127,10 @@ def main():
         if data['type'] == 'single_rate':
             single_rate_fission(in_file, data)
         elif data['type'] == 'rate_table':
-            rate_data = table_entry_fission(in_file, data)
+            table_entry_fission(in_file, data)
+        else:
+            print('Invalid rate type')
+            exit()
 
         while True:
             line = in_file.readline().strip()
