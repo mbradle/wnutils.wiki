@@ -18,62 +18,52 @@
 import argparse
 import wnutils.xml as wx
 
-def single_rate_fission(in_file):
-    rate_data = []
-    rate_data.append(in_file.readline().strip())
-    return rate_data
+def single_rate_fission(in_file, data):
+    data['rate_data'] = float(in_file.readline().strip())
 
-def table_entry_fission(in_file, out_file):
+def table_entry_fission(in_file, data):
+    data['rate_data'] = []
     n_entries = int(file.readline())
     for n in range(n_entries):
-        out_file.write(file.readline().strip())
-
-def non_smoker_fission(file, data):
-    n_fits = int(file.readline())
-
-    if n_fits == 1:
-        out_file.write(in_file.readline.strip())
-        out_file.write(in_file.readline.strip())
-        out_file.write(in_file.readline.strip())
-    else:
-        for fit in range(n_fits):
-            f = etree.SubElement(data, "fit")
-            line = file.readline().rstrip()
-            if line == "":
-                line = file.readline().rstrip()
-            f.set('note', line)
-            result = read_data(file)
-            for r in rd:
-                d = etree.SubElement(f, r)
-                d.text = result[r]
-        
-def user_rate(file, data):
-    props = etree.SubElement(data, "properties")
-    n_props = int(file.readline())
-    n_tags = int(file.readline())
-    for n in range(n_props):
-        line = file.readline()
+        line = in_file.readline().strip()
         words = line.split()
-        prop = etree.SubElement(props, "property")
-        prop.set("name", words[0])
-        s_prop = ""
-        if n_tags == 0:
-            for n in range(1, len(words)):
-                s_prop += " " + words[n]
-        elif n_tags == 1:
-            prop.set("tag1", words[1])
-            for n in range(2, len(words)):
-                s_prop += " " + words[n]
-        elif n_tags == 2:
-            prop.set("tag1", words[1])
-            prop.set("tag2", words[2])
-            for n in range(3, len(words)):
-                s_prop += " " + words[n]
+        if len(words) == 2:
+            words.append('1')
+        data['rate-data'].append((words[0], words[1], words[2]))
+
+def write_data(out_file, data):
+    out_file.write(data['type'] + '\n')
+    out_file.write(data['source'] + '\n')
+    out_file.write(str(len(data['reactants'])) + '\n')
+    for reactant in data['reactants']:
+        out_file.write(reactant + '\n')
+    out_file.write(str(len(data['products'])) + '\n')
+    for product in data['products']:
+        out_file.write(product + '\n')
+    if data['type'] == 'single_rate':
+        out_file.write(str(data['rate_data'] * data['factor']) + '\n')
+    if data['type'] == 'rate_table':
+        out_file.write(str(len(data['rate_data'])) + '\n')
+        for tup in data['rate_data']:
+            out_file.write(
+                tup[0] + ' ' + str(float(tup[1]) * data['factor']) + tup[2]
+                + '\n')
+    out_file.write('\n')
+
+def print_reaction(data):
+    s = ''
+    for i in range(len(data['reactants'])):
+        s += data['reactants'][i]
+        if i < len(data['reactants']) - 1:
+            s += ' + '
         else:
-            print('Invalid number of property tags')
-            exit()
-        prop.text = s_prop.lstrip(' ')
-    file.readline()
+            s += ' -> '
+    for i in range(len(data['products'])):
+        s += data['products'][i]
+        if i < len(data['products']) - 1:
+            s += ' + '
+
+    print(s)
 
 def main():
             
@@ -103,46 +93,40 @@ def main():
     out_file = open(args.out_text, "w")
 
     with open(args.in_text) as in_file:
-        reaction_type = in_file.readline().rstrip()
+        data = {}
+        data['type'] = in_file.readline().rstrip()
 
-        if reaction_type == 'user_supplied_fit':
-            key = file.readline().rstrip()
-      
-        source = in_file.readline().rstrip()
+        data['source'] = in_file.readline().rstrip()
 
-        n_reactants = int(in_file.readline().strip())
+        data['n_reactants'] = int(in_file.readline().strip())
 
-        reactants = []
+        data['reactants'] = []
 
         zr = 0
         ar = 0
 
-        for n in range(n_reactants):
+        for n in range(data['n_reactants']):
             line = in_file.readline()
             words = line.split()
             nuclide = (words[0], words[1])
             zr += int(words[0])
             ar += int(words[1])
             if nuclide in nuclides:
-                reactants.append(nuclides[nuclide])
+                data['reactants'].append(nuclides[nuclide])
             else:
                 print(nuclide + ' not present')
                 exit()
            
-        if reaction_type == 'single_rate':
-            rate_data = single_rate_fission(in_file)
-        elif reaction_type == 'rate_table':
-            rate_data = table_entry_fission(in_file, out_file)
-#        elif reaction_type == 'non_smoker_fit':
-#            non_smoker_fission(in_file, out_file)
-#        elif reaction_type == 'user_supplied_fit':
-#            user_rate_fission(in_file, out_file)
+        if data['type'] == 'single_rate':
+            single_rate_fission(in_file, data)
+        elif data['type'] == 'rate_table':
+            rate_data = table_entry_fission(in_file, data)
 
         while True:
             line = in_file.readline().strip()
             if line:
                 words = line.split()
-                products = []
+                data['products'] = []
                 zp = 0
                 ap = 0
                 for i in range(0, len(words) - 1, 2):
@@ -150,28 +134,17 @@ def main():
                     zp += int(words[i])
                     ap += int(words[i+1])
                     if nuclide in nuclides:
-                        products.append(nuclides[nuclide])
+                        data['products'].append(nuclides[nuclide])
                     else:
                         print(nuclide + ' not present')         
                         exit()
-                residual = (str(zr - zp), str(ar - ap))
-                if residual in nuclides:
-                    products.append(nuclides[residual])
-                else:
-                    print(residual + ' not present' )
+                if not(zr == zp and ar == ap):
+                    print('Invalid reaction: ' )
+                    print_reaction(data)
                     exit()
-                factor = float(words[len(words)-1])
-                out_file.write(reaction_type + '\n')
-                out_file.write(source + '\n')
-                out_file.write(str(len(reactants)) + '\n')
-                for reactant in reactants:
-                    out_file.write(reactant + '\n')
-                out_file.write(str(len(products)) + '\n')
-                for product in products:
-                    out_file.write(product + '\n')
-                for line in rate_data:
-                    out_file.write(line + '\n')
-                out_file.write('\n')
+                data['factor'] = float(words[len(words)-1])
+
+                write_data(out_file, data)
             else:
                 break
 
