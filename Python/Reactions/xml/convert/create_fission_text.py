@@ -65,6 +65,10 @@ def print_reaction(data):
 
     print(s)
 
+def print_nuclide_error(nuclide):
+    s = '({0[0]}, {0[1]})'.format(nuclide)
+    print(s + ' not present')
+
 def main():
             
     parser = argparse.ArgumentParser(
@@ -121,7 +125,7 @@ def main():
             if nuclide in nuclides:
                 data['reactants'].append(nuclides[nuclide])
             else:
-                print(nuclide + ' not present')
+                print_nuclide_error(nuclide)
                 exit()
            
         if data['type'] == 'single_rate':
@@ -146,7 +150,7 @@ def main():
                     if nuclide in nuclides:
                         data['products'].append(nuclides[nuclide])
                     else:
-                        print(nuclide + ' not present')         
+                        print_nuclide_error(nuclide)
                         exit()
                 if not(zr == zp and ar == ap):
                     print('Invalid reaction: ' )
