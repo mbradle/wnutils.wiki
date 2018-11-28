@@ -42,7 +42,7 @@ def main():
     # Get arguments
 
     parser = argparse.ArgumentParser(
-        description='Plot the neutron separation energy'
+        description='Plot the neutron separation energy for a given Z'
     )
 
     parser._action_groups.pop()
@@ -60,18 +60,13 @@ def main():
     optional.add_argument('--font_size', metavar='font_size', type=float,
                     default = 12, help='font size')
 
-    optional.add_argument('--xlim_lo', metavar='xlim_lo', type=int,
-                        help='lower limit on the x range')
+    optional.add_argument('--xlim', metavar='ylim',
+                        type=lambda s: [int(item) for item in s.split(',')],
+                        help='lower,upper limits on the y range')
 
-    optional.add_argument('--xlim_hi', metavar='xlim_hi', type=int,
-                        help='upper limit on the x range')
-
-    optional.add_argument('--ylim_lo', metavar='ylim_lo', type=float,
-                        default = 0, help='lower limit on the y range')
-
-    optional.add_argument('--ylim_hi', metavar='ylim_hi', type=float,
-                        default = 15., help='upper limit on the y range')
-
+    optional.add_argument('--ylim', metavar='ylim',
+                        type=lambda s: [int(item) for item in s.split(',')],
+                        help='lower,upper limits on the x range')
     optional.add_argument('--xscale', metavar='xscale', type=str,
                         default = 'linear', help='scaling for y axis')
 
@@ -111,16 +106,17 @@ def main():
     plt.xscale(args.xscale)
     plt.yscale(args.yscale)
 
-    xlim = [result[0][0], result[0][len(result[0])-1]]
-    if args.xlim_lo is not None:
-        xlim[0] = args.xlim_lo
+    if args.xlim is not None:
+        if len(args.xlim) != 2:
+            print("Invalid x limit argument--should be lower,upper")
+            exit()
+        plt.xlim(args.xlim)
 
-    if args.xlim_hi is not None:
-        xlim[1] = args.xlim_hi
-
-    plt.xlim(xlim)
-
-    plt.ylim([args.ylim_lo, args.ylim_hi])
+    if args.ylim is not None:
+        if len(args.ylim) != 2:
+            print("Invalid y limit argument--should be lower,upper")
+            exit()
+        plt.ylim(args.ylim)
 
     plt.xlabel(args.xlabel)
     plt.ylabel(args.ylabel)
