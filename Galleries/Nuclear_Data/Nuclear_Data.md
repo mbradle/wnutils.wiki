@@ -2,5 +2,5 @@ This gallery shows example plots of nuclear data made from [webnucleo](http://so
 
 * [Plot neutron separation energy vs. N](Plotting-Sn-vs-N)
 
-* [Plot &beta;- Q value vs. Z](Plotting-Qb-vs-Z)
+* [Plot &beta;<sup>-</sup> Q value vs. Z](Plotting-Qb-vs-Z)
 
