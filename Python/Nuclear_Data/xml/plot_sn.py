@@ -125,7 +125,7 @@ def main():
         plt.title(args.title)
 
     if args.output_png is not None:
-        plt.savefig(args.output_png[0])
+        plt.savefig(args.output_png)
     else:
         plt.show()
 
