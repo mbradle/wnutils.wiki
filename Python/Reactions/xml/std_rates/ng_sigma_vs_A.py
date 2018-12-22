@@ -36,14 +36,24 @@ for s in reac:
             sig_dict[r] = 'usigma'     # reac_dict[r] = reaction
 #            print(sig_dict)
 
-#y = []
-#x = []
+y = []
+x = []
 
-#nuclides = my_xml.get_nuclide_data(nuc_xpath='[z = 50]')
+nuclides = my_xml.get_nuclide_data(nuc_xpath='[z = 50]')
 
-#for nuclide in nuclides:
-#    y.append(sig_dict[nuclide])
-#    x.append(nuclides[nuclide]['a'])
+if 'sn167' in nuclides:
+    del nuclides['sn167']
 
-#print(y, x)
-#plt.plot(x, y)
+if 'sn168' in nuclildes:
+    del nuclides['sn168']
+
+if 'sn169' in nuclides:
+    del nuclides['sn169']
+
+for nuclide in nuclides:
+    y.append(sig_dict[nuclide])
+    x.append(nuclides[nuclide]['a'])
+
+print(y, x)
+plt.plot(x, y)
+plt.show()
