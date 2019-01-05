@@ -1,14 +1,31 @@
+import argparse
 import wnutils.xml as wx
 import numpy as np
 from astropy import constants as pc
 from astropy import units as u
 from matplotlib import pyplot as plt
 
-my_xml = wx.Xml('my_output1.xml')
+# Get arguments
 
-t9 = 0.8
+parser = argparse.ArgumentParser(description='Plot cross sections vs. N or A')
 
-T = t9 * 1.e9 * u.K
+parser.add_argument('xml_file', metavar='xml_file', type=str,
+                    help='the input file')
+
+parser.add_argument('--t9', metavar='t9', type=float,
+                     default = 0.5, help='temperature in billions of Kelvin')
+
+parser.add_argument('--ylabel', metavar='ylabel', type=str,
+                     default = (
+                         '${\\sigma}$ mb'
+                     ), help='y axis label'
+                   )
+
+args = parser.parse_args()
+
+my_xml = wx.Xml(args.xml_file)
+
+T = args.t9 * 1.e9 * u.K
 
 sig_dict = {}
 
@@ -19,7 +36,7 @@ reac = my_xml.get_reaction_data("[reactant = 'n' and count(reactant) = 2  and pr
 
 for s in reac:
     reaction = reac[s]
-    rate = reaction.compute_rate(t9)* u.cm**3 /u.second /u.mol
+    rate = reaction.compute_rate(args.t9)* u.cm**3 /u.second /u.mol
     sigma = (rate / (pc.N_A * v_t)).to(u.barn)
 
 #convert to millibarns and strip units
@@ -41,8 +58,12 @@ for key in list(nuclides.keys()):
 
 for nuclide in nuclides:
     y.append(sig_dict[nuclide])
-    x.append(nuclides[nuclide]['a'])
+    x.append(nuclides[nuclide]['n'])
 
 print(y, x)
+
+plt.xlabel('Neutron Number')
+plt.ylabel(args.ylabel)
+
 plt.plot(x, y)
 plt.show()
