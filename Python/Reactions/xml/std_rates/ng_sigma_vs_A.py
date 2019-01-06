@@ -15,6 +15,9 @@ parser.add_argument('xml_file', metavar='xml_file', type=str,
 parser.add_argument('--t9', metavar='t9', type=float,
                      default = 0.5, help='temperature in billions of Kelvin')
 
+parser.add_argument('--Z', metavar='Z',
+                     default = 50, help='the z value')
+
 parser.add_argument('--ylabel', metavar='ylabel', type=str,
                      default = (
                          '${\\sigma}$ mb'
@@ -50,8 +53,9 @@ for s in reac:
 y = []
 x = []
 
-nuclides = my_xml.get_nuclide_data(nuc_xpath='[z = 50]')
-
+nuclides = my_xml.get_nuclide_data(
+    "[z = " + str(args.Z) + "]"
+)
 for key in list(nuclides.keys()):
     if key not in sig_dict:
         del nuclides[key]
