@@ -29,12 +29,15 @@ parser.add_argument('--xlabel', metavar='xlabel', type=str,
 
 args = parser.parse_args()
 
+# Input xml file
 my_xml = wx.Xml(args.xml_file)
 
+# Calculate Temperature for thermal velocity
 T = args.t9 * 1.e9 * u.K
 
 sig_dict = {}
 
+# Calculate thermal velocity
 v_t = np.sqrt((2 * pc.k_B.decompose(u.cgs.bases) * T) / pc.m_n.decompose(u.cgs.bases))
 
 reac = my_xml.get_reaction_data("[reactant = 'n' and count(reactant) = 2  and product = 'gamma' and count(product) = 2]")
