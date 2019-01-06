@@ -24,6 +24,9 @@ parser.add_argument('--ylabel', metavar='ylabel', type=str,
                      ), help='y axis label'
                    )
 
+parser.add_argument('--xlabel', metavar='xlabel', type=str,
+                     default = 'N, Neutron Number', help='x axis label')
+
 args = parser.parse_args()
 
 my_xml = wx.Xml(args.xml_file)
@@ -56,6 +59,7 @@ x = []
 nuclides = my_xml.get_nuclide_data(
     "[z = " + str(args.Z) + "]"
 )
+
 for key in list(nuclides.keys()):
     if key not in sig_dict:
         del nuclides[key]
@@ -66,7 +70,7 @@ for nuclide in nuclides:
 
 print(y, x)
 
-plt.xlabel('Neutron Number')
+plt.xlabel(args.xlabel)
 plt.ylabel(args.ylabel)
 
 plt.plot(x, y)
