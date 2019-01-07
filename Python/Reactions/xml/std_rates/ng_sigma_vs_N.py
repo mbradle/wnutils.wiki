@@ -18,6 +18,12 @@ parser.add_argument('--t9', metavar='t9', type=float,
 parser.add_argument('--Z', metavar='Z',
                      default = 50, help='the z value')
 
+parser.add_argument('--xscale', metavar='xscale', type=str,
+                    default = 'linear', help='scaling for y axis')
+
+parser.add_argument('--yscale', metavar='yscale', type=str,
+                    default = 'linear', help='scaling for y axis')
+
 parser.add_argument('--ylabel', metavar='ylabel', type=str,
                      default = (
                          '${\\sigma}$ mb'
@@ -72,6 +78,9 @@ for nuclide in nuclides:
     x.append(nuclides[nuclide]['n'])
 
 print(y, x)
+
+plt.xscale(args.xscale)
+plt.yscale(args.yscale)
 
 plt.xlabel(args.xlabel)
 plt.ylabel(args.ylabel)
