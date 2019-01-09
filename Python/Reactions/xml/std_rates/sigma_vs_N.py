@@ -7,7 +7,7 @@ from matplotlib import pyplot as plt
 
 # Get arguments
 
-parser = argparse.ArgumentParser(description='Plot cross sections for a given reaction of a given element vs. N')
+parser = argparse.ArgumentParser(description='Plot cross sections for a given type of reaction of a given element vs. N')
 
 parser.add_argument('xml_file', metavar='xml_file', type=str,
                     help='the input file')
@@ -75,7 +75,7 @@ for s in reac:
 
     for r in reactants:
         if r !='n':
-            sig_dict[r] = usigma     # reac_dict[r] = reaction
+            sig_dict[r] = usigma
 
 y = []
 x = []
