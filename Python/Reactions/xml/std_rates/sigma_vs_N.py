@@ -96,7 +96,7 @@ for nuclide in nuclides:
     y.append(sig_dict[nuclide])
     x.append(nuclides[nuclide]['n'])
 
-for k,v in sig_dict.items():
+for k,v in sorted(sig_dict.items()):
     print(str(k)+': ' + str(v))
 
 plt.xscale(args.xscale)
