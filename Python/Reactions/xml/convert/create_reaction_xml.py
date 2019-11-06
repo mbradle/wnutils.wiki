@@ -101,21 +101,21 @@ def non_smoker_fit(file, data):
 def user_rate(file, data):
     props = etree.SubElement(data, "properties")
     n_props = int(file.readline())
-    file.readline()        # to skip line used in libnucnet example
-    for n in range(n_props):
+    n_tags = int(file.readline())
+    for m in range(n_props):
         line = file.readline()
         words = line.split()
         prop = etree.SubElement(props, "property")
         prop.set("name", words[0])
         s_prop = ""
-        if len(words) == 2:
+        if n_tags == 0 or words[0] == "note":
             for n in range(1, len(words)):
                 s_prop += " " + words[n]
-        elif len(words) == 3:
+        elif n_tags == 1:
             prop.set("tag1", words[1])
             for n in range(2, len(words)):
                 s_prop += " " + words[n]
-        elif len(words) == 4:
+        elif n_tag2 == 2:
             prop.set("tag1", words[1])
             prop.set("tag2", words[2])
             for n in range(3, len(words)):
