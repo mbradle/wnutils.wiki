@@ -98,28 +98,31 @@ def non_smoker_fit(file, data):
                 d = etree.SubElement(f, r)
                 d.text = result[r]
         
-def user_rate(file, data):
+def user_rate(file, data, delimiter):
     props = etree.SubElement(data, "properties")
     n_props = int(file.readline())
     n_tags = int(file.readline())
     for m in range(n_props):
         line = file.readline()
-        words = line.split()
+        if not delimiter:
+            words = line.split()
+        else:
+            words = line.split(delimiter)
         prop = etree.SubElement(props, "property")
         prop.set("name", words[0])
         s_prop = ""
         if n_tags == 0 or words[0] == "note":
             for n in range(1, len(words)):
-                s_prop += " " + words[n]
+                s_prop += " " + words[n].strip()
         elif n_tags == 1:
-            prop.set("tag1", words[1])
+            prop.set("tag1", words[1].strip())
             for n in range(2, len(words)):
-                s_prop += " " + words[n]
+                s_prop += " " + words[n].strip()
         elif n_tag2 == 2:
-            prop.set("tag1", words[1])
-            prop.set("tag2", words[2])
+            prop.set("tag1", words[1].strip())
+            prop.set("tag2", words[2].strip())
             for n in range(3, len(words)):
-                s_prop += " " + words[n]
+                s_prop += " " + words[n].strip()
         else:
             print('Invalid number of property tags')
             exit()
@@ -134,6 +137,9 @@ def main():
 
     parser.add_argument('in_text', metavar='in_text', help='input text file')
     parser.add_argument('out_xml', metavar='out_xml', help='output xml file')
+    parser.add_argument('--user_delim', metavar='DELIM',
+                        type=str, default="",
+                        help="delimiter for user rate properties")
 
     args = parser.parse_args()
 
@@ -179,7 +185,7 @@ def main():
         elif reaction_type == 'user_supplied_fit':
             data = etree.SubElement(reaction, "user_rate")
             data.set('key', key)
-            user_rate(file, data)
+            user_rate(file, data, args.user_delim)
 
     et = etree.ElementTree(root)
     with open(args.out_xml, 'wb') as out_file:

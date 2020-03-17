@@ -73,7 +73,7 @@ def main():
     optional.add_argument('--yscale', metavar='yscale', type=str,
                         default = 'linear', help='scaling for y axis')
 
-    optional.add_argument('--xlabel', metavar='ylabel', type=str,
+    optional.add_argument('--xlabel', metavar='xlabel', type=str,
                         default = 'N, Neutron Number', help='x axis label')
 
     optional.add_argument('--ylabel', metavar='ylabel', type=str,
