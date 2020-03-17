@@ -1,4 +1,4 @@
-# Copyright 2018 Clemson University
+# Copyright 2018-2020 Clemson University
 #
 # Author: Bradley S. Meyer
 #
