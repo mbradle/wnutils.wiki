@@ -6,6 +6,6 @@ You may explore the [Tutorials](https://wnutils.readthedocs.io/en/latest/tutoria
 
 * [wnutils_plot_data_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_plot_data_tutorial.ipynb):  A Jupyter notebook constructed by Katelyn Frizzell to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/plot_tutorial.html) for plotting data with wnutils.
 
-Once you have installed [the Jupyter Notebook]((https://jupyter.org), you can run one of the notebooks from the command line by typing, for example,
+Once you have installed [the Jupyter Notebook](https://jupyter.org), you can run one of the notebooks from the command line by typing, for example,
 
 **jupyter notebook wnutils_read_data_tutorial.ipynb**
