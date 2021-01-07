@@ -1,9 +1,11 @@
-You may explore the [Tutorials](https://wnutils.readthedocs.io/en/latest/tutorials.html) with these Jupyter notebooks:
+You may explore the [Tutorials](https://wnutils.readthedocs.io/en/latest/tutorials.html) with these [Jupyter notebooks](https://jupyter.org):
 
-* [Reading the data](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_read_data_tutorial.ipynb)
+* [wnutils_read_data_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_read_data_tutorial.ipynb):  A Jupyter notebook constructed by Katelyn Frizzell to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/data_tutorial.html) for reading data with wnutils.
 
-* [Writing Xml data](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_write_xml_tutorial.ipynb)
+* [wnutils_write_xml_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_write_xml_tutorial.ipynb):  A Jupyter notebook constructed by Mengke Li to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/write_tutorial.html) for creating and writing webnucleo XML with wnutils.
 
-* [Plotting the data](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_read_data_tutorial.ipynb)
+* [wnutils_plot_data_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_plot_data_tutorial.ipynb):  A Jupyter notebook constructed by Katelyn Frizzell to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/plot_tutorial.html) for plotting data with wnutils.
 
-* <a id="raw-url" href="https://raw.githubusercontent.com/wiki/mbradle/wnutils/Notebooks/wnutils_read_data_tutorial.ipynb">Download FILE</a>
+Once you have installed [the Jupyter Notebook]((https://jupyter.org), you can run one of the notebooks from the command line by typing, for example,
+
+**jupyter notebook wnutils_read_data_tutorial.ipynb**
