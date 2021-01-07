@@ -6,4 +6,4 @@ You may explore the [Tutorials](https://wnutils.readthedocs.io/en/latest/tutoria
 
 * [Plotting the data](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_read_data_tutorial.ipynb)
 
-* <a id="raw-url" href="https://raw.githubusercontent.com/mbradle/wnutils/wiki/Notebooks/wnutils_read_data_tutorial.ipynb">Download FILE</a>
+* <a id="raw-url" href="https://raw.githubusercontent.com/wiki/mbradle/wnutils/Notebooks/wnutils_read_data_tutorial.ipynb">Download FILE</a>
