@@ -1,4 +1,4 @@
-You may explore the wnutils [Tutorials](https://wnutils.readthedocs.io/en/latest/tutorials.html) with these [Jupyter notebooks](https://jupyter.org):
+You may explore [wnutils](https://wnutils.readthedocs.io) with these [Jupyter notebooks](https://jupyter.org):
 
 * [wnutils_read_data_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_read_data_tutorial.ipynb):  A Jupyter notebook constructed by Katelyn Frizzell to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/read_tutorial.html) for reading data with wnutils.
 
@@ -9,3 +9,5 @@ You may explore the wnutils [Tutorials](https://wnutils.readthedocs.io/en/latest
 Once you have installed [the Jupyter Notebook](https://jupyter.org), you can download one of the linked notebooks above (right-click or control-click).  To run the notebook from the command line, type, for example,
 
 **jupyter notebook wnutils_read_data_tutorial.ipynb**
+
+Be sure to remove any suffix that is not *.ipynb* on any notebook file you download.  For example, some browsers will by default add a *.txt* to the downloaded file so that it has suffix *.ipynb.txt*.  Remove the *.txt* before running.
