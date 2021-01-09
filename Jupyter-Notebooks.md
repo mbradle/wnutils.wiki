@@ -1,4 +1,4 @@
-You may explore the [Tutorials](https://wnutils.readthedocs.io/en/latest/tutorials.html) with these [Jupyter notebooks](https://jupyter.org):
+You may explore the wnutils [Tutorials](https://wnutils.readthedocs.io/en/latest/tutorials.html) with these [Jupyter notebooks](https://jupyter.org):
 
 * [wnutils_read_data_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_read_data_tutorial.ipynb):  A Jupyter notebook constructed by Katelyn Frizzell to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/read_tutorial.html) for reading data with wnutils.
 
