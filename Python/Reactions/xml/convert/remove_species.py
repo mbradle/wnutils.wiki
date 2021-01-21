@@ -59,7 +59,7 @@ if my_type == 'reaction_data' or my_type == 'nuclear_network' or\
 
     for i in range(1, len(args.species)):
         reac_xpath += ' or (reactant = \'' + args.species[i] + \
-                      '\' or product = \'' + args.species[0] +'\')'
+                      '\' or product = \'' + args.species[i] +'\')'
 
     reac_xpath += ']'
 
