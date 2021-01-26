@@ -16,29 +16,27 @@
 # see <https://www.gnu.org/licenses/>.
 
 import argparse
-from lxml import etree
+import wnutils.xml as wx
 
-def single_rate_entry(file, data):
-    data.text = file.readline().rstrip()
-    file.readline()
+def single_rate_entry(file):
+    return {'type': 'single_rate', 'rate': float(file.readline().rstrip())}
 
-def table_entry(file, data):
+def table_entry(file):
     n_entries = int(file.readline())
+    t9 = []
+    rate = []
+    sef = []
     for n in range(n_entries):
         line = file.readline()
         words = line.split()
         if len(words) == 2:
             words.append("1")
-        point = etree.SubElement(data, "point")
-        t9 = etree.SubElement(point, "t9")
-        t9.text = words[0]
-        rate = etree.SubElement(point, "rate")
-        rate.text = words[1]
-        sef = etree.SubElement(point, "sef")
-        sef.text = words[2]
-    file.readline()
+        t9.append(float(words[0]))
+        rate.append(float(words[1]))
+        sef.append(float(words[2]))
+    return {'type': 'rate_table', 't9': t9, 'rate': rate, 'sef': sef}
 
-def non_smoker_fit(file, data):
+def non_smoker_fit(file):
     def read_data(file):
         line = file.readline()
         words = line.split()
@@ -75,31 +73,24 @@ def non_smoker_fit(file, data):
 
     n_fits = int(file.readline())
 
-    rd = [
-          'Zt', 'At', 'Zf', 'Af', 'Q',
-          'spint', 'spinf', 'TlowHf', 'Tlowfit', 'Thighfit', 'acc',
-          'a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8']
+    data = {'type': 'non_smoker_fit'}
 
-    if n_fits == 1:
-        file.readline()
-        result = read_data(file)
-        for r in rd:
-            d = etree.SubElement(data, r)
-            d.text = result[r]
-    else:
-        for fit in range(n_fits):
-            f = etree.SubElement(data, "fit")
-            line = file.readline().rstrip()
-            if line == "":
-                line = file.readline().rstrip()
-            f.set('note', line)
-            result = read_data(file)
-            for r in rd:
-                d = etree.SubElement(f, r)
-                d.text = result[r]
+    fits = []
+
+    for i in range(n_fits):
+        note = file.readline().rstrip()
+        if note == "":
+            note = file.readline().rstrip()
+        fit = read_data(file)
+        fit['note'] = note
+        fits.append(fit)
+
+    data['fits'] = fits
+
+    return data
         
-def user_rate(file, data, delimiter):
-    props = etree.SubElement(data, "properties")
+def user_rate(file, delimiter):
+    data = {'type': 'user_rate'}
     n_props = int(file.readline())
     n_tags = int(file.readline())
     for m in range(n_props):
@@ -108,26 +99,24 @@ def user_rate(file, data, delimiter):
             words = line.split()
         else:
             words = line.split(delimiter)
-        prop = etree.SubElement(props, "property")
-        prop.set("name", words[0])
+        key = words[0]
         s_prop = ""
         if n_tags == 0 or words[0] == "note":
             for n in range(1, len(words)):
                 s_prop += " " + words[n].strip()
         elif n_tags == 1:
-            prop.set("tag1", words[1].strip())
+            key = (key, words[1].strip())
             for n in range(2, len(words)):
                 s_prop += " " + words[n].strip()
         elif n_tag2 == 2:
-            prop.set("tag1", words[1].strip())
-            prop.set("tag2", words[2].strip())
+            key = (key, words[1].strip(), words[2].strip())
             for n in range(3, len(words)):
                 s_prop += " " + words[n].strip()
         else:
             print('Invalid number of property tags')
             exit()
-        prop.text = s_prop.lstrip(' ')
-    file.readline()
+        data[key] = s_prop.lstrip(' ')
+    return data
 
 def main():
             
@@ -140,10 +129,15 @@ def main():
     parser.add_argument('--user_delim', metavar='DELIM',
                         type=str, default="",
                         help="delimiter for user rate properties")
+    parser.add_argument('--validate', dest='validate',
+                        default=False, action='store_true',
+                        help="validate the new XML (default: False)")
 
     args = parser.parse_args()
 
-    root = etree.Element("reaction_data")
+    new_xml = wx.New_Xml(xml_type = 'reaction_data')
+
+    reactions = {}
 
     file = open(args.in_text)
 
@@ -153,43 +147,47 @@ def main():
         if len(reaction_type) == 0:
             break
 
-        reaction = etree.SubElement(root, "reaction")
+        reaction = wx.Reaction()
 
         if reaction_type == 'user_supplied_fit':
             key = file.readline().rstrip()
 
-        source = etree.SubElement(reaction, "source")
-        source.text = file.readline().rstrip()
+        reaction.source = file.readline().rstrip()
 
         n_reactants = int(file.readline())
 
+        reactant = []
+
         for n in range(n_reactants):
-            reactant = etree.SubElement(reaction, "reactant")
-            reactant.text = file.readline().rstrip()
+            reaction.reactants.append(file.readline().rstrip())
 
         n_products = int(file.readline())
 
+        products = []
+
         for n in range(n_products):
-            product = etree.SubElement(reaction, "product")
-            product.text = file.readline().rstrip()
+            reaction.products.append(file.readline().rstrip())
 
         if reaction_type == 'single_rate':
-            data = etree.SubElement(reaction, "single_rate")
-            single_rate_entry(file, data)
+            reaction.data = single_rate_entry(file)
+            file.readline()
         elif reaction_type == 'rate_table':
-            data = etree.SubElement(reaction, "rate_table")
-            table_entry(file, data)
+            reaction.data = table_entry(file)
+            file.readline()
         elif reaction_type == 'non_smoker_fit':
-            data = etree.SubElement(reaction, "non_smoker_fit")
-            non_smoker_fit(file, data)
+            reaction.data = non_smoker_fit(file)
         elif reaction_type == 'user_supplied_fit':
-            data = etree.SubElement(reaction, "user_rate")
-            data.set('key', key)
-            user_rate(file, data, args.user_delim)
+            reaction.data = user_rate(file, args.user_delim)
+            reaction.data['key'] = key
+            file.readline()
 
-    et = etree.ElementTree(root)
-    with open(args.out_xml, 'wb') as out_file:
-        et.write(out_file, pretty_print=True)
+        reactions[reaction.get_string()] = reaction
+
+    new_xml.set_reaction_data(reactions)
+    new_xml.write(args.out_xml)
+
+    if args.validate:
+        wx.Xml(args.out_xml).validate()
 
 if __name__ == "__main__":
     main()
