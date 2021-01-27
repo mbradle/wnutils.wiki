@@ -2,7 +2,7 @@ You may explore [wnutils](https://wnutils.readthedocs.io) with these [Jupyter no
 
 * [wnutils_read_data_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_read_data_tutorial.ipynb):  A Jupyter notebook constructed by Katelyn Frizzell to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/read_tutorial.html) for reading data with wnutils.
 
-* [wnutils_write_xml_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_write_xml_tutorial.ipynb):  A Jupyter notebook constructed by Mengke Li to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/write_tutorial.html) for creating and writing webnucleo XML with wnutils.
+* [wnutils_write_xml_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_write_xml_tutorial.ipynb):  A Jupyter notebook constructed by Mengke Li (with a contribution by Jaad Tannous) to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/write_tutorial.html) for creating and writing webnucleo XML with wnutils.
 
 * [wnutils_make_plots_tutorial.ipynb](http://github.com/mbradle/wnutils/wiki/Notebooks/wnutils_make_plots_tutorial.ipynb):  A Jupyter notebook constructed by Katelyn Frizzell to illustrate the [tutorial](https://wnutils.readthedocs.io/en/latest/plot_tutorial.html) for plotting data with wnutils.
 
